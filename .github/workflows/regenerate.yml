@@ -70,7 +70,13 @@ jobs:
       - name: Install + activate latest Sugar Calendar (Lite)
         run: |
           wp --path=wp plugin install sugar-calendar-lite --activate
-          echo "SC_VERSION=$(wp --path=wp plugin get sugar-calendar-lite --field=version)" >> "$GITHUB_ENV"
+          # Read the header without running active plugin or theme code that may print HTML.
+          SC_VERSION=$(wp --path=wp --skip-plugins --skip-themes plugin get sugar-calendar-lite --field=version)
+          if [[ ! "$SC_VERSION" =~ ^[0-9]+(\.[0-9]+)*$ ]]; then
+            echo "Could not read a numeric Sugar Calendar version from plugin metadata." >&2
+            exit 1
+          fi
+          printf 'SC_VERSION=%s\n' "$SC_VERSION" >> "$GITHUB_ENV"
 
       - name: Regenerate schemas from the live SC install
         run: wp --path=wp eval-file bin/generate-schemas.php
