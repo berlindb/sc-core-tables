@@ -1,6 +1,6 @@
 <?php
 /**
- * Generates berlindb/core Schema classes by introspecting live EDD tables.
+ * Generates berlindb/core Schema classes by introspecting live Sugar Calendar tables.
  *
  * @package SCCoreTables\Generator
  */
@@ -22,10 +22,9 @@ defined( 'ABSPATH' ) || exit;
  * decimal(18,9) as length 18) and index prefix lengths. COLUMN_TYPE carries the
  * exact type incl. scale/unsigned, and STATISTICS.SUB_PART carries index prefixes.
  *
- * Faithfulness is intentionally STRUCTURAL only: columns + indexes. The higher-level
- * BerlinDB semantics EDD hand-codes (sortable/searchable/in/date_query/validate/
- * transition/cache_key flags, meta wiring, relationships) are not present in the DDL
- * and are therefore not recoverable here - see the repo README.
+ * Faithfulness is intentionally STRUCTURAL only: columns + indexes. Query flags,
+ * meta wiring, and relationships are not present in the DDL and are therefore not
+ * recoverable here - see the repo README.
  *
  * @since 0.1.0
  */
@@ -50,7 +49,7 @@ final class SchemaGenerator {
 	 *
 	 * @since 0.1.0
 	 *
-	 * @param string $physical_table Full table name incl. WP prefix (e.g. wp_edd_orders).
+	 * @param string $physical_table Full table name incl. WP prefix (e.g. wp_sc_orders).
 	 * @param string $class_name     PHP class name to emit (e.g. Orders).
 	 * @return string PHP source for the Schema class.
 	 */
@@ -66,7 +65,7 @@ final class SchemaGenerator {
 /**
  * GENERATED FILE - do not edit by hand.
  *
- * Introspected from the live EDD table `{$physical_table}` (structure only).
+ * Introspected from the live Sugar Calendar table `{$physical_table}` (structure only).
  * Regenerate with `bin/generate-schemas.php`.
  *
  * @package SCCoreTables\\Schemas
