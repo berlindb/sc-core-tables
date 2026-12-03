@@ -1,11 +1,11 @@
 <?php
 /**
- * Capability / parity test: can berlindb/core faithfully reproduce EDD's tables?
+ * Capability / parity test: can berlindb/core faithfully reproduce Sugar Calendar's tables?
  *
- * For each EDD table it introspects the LIVE table (in this environment's own engine),
- * has core create a scratch table from that introspected schema, re-introspects the
+ * For each Sugar Calendar table, it introspects the LIVE table in this environment's
+ * own engine, has core create a scratch table from that schema, re-introspects the
  * scratch table with the same generator, and compares. A match means core can express
- * that EDD table exactly.
+ * that Sugar Calendar table exactly.
  *
  * Introspecting live (rather than trusting the committed src/Schemas snapshot) keeps the
  * signal to REAL core gaps: both sides use the same engine and the same generator, so an
@@ -13,9 +13,6 @@
  * masquerade as a core gap.
  *
  * STRICT: no allowlist. Any column or index core cannot reproduce turns the suite red.
- * (Presently red on the money decimals - core cannot express decimal(P,S) scale,
- * berlindb/core#244 - and any NOT NULL TEXT/BLOB column, where core forces a DEFAULT
- * that MySQL rejects.)
  *
  * @package SCCoreTables\Tests
  */
@@ -33,7 +30,7 @@ use Yoast\WPTestUtils\WPIntegration\TestCase;
 class CapabilityTest extends TestCase {
 
 	/**
-	 * class name => unprefixed EDD table (e.g. 'Orders' => 'edd_orders').
+	 * class name => unprefixed Sugar Calendar table (e.g. 'Orders' => 'sc_orders').
 	 *
 	 * @return array<string, string>
 	 */
@@ -42,7 +39,7 @@ class CapabilityTest extends TestCase {
 	}
 
 	/**
-	 * One case per known EDD table.
+	 * One case per known Sugar Calendar table.
 	 *
 	 * @return array<string, array{0: string, 1: string}>
 	 */
@@ -55,14 +52,14 @@ class CapabilityTest extends TestCase {
 	}
 
 	/**
-	 * Core must recreate each live EDD table exactly.
+	 * Core must recreate each live Sugar Calendar table exactly.
 	 *
 	 * @dataProvider table_provider
 	 *
 	 * @param string $class      Schema class name (used only to name scratch artifacts).
-	 * @param string $unprefixed Unprefixed EDD table (e.g. 'edd_orders').
+	 * @param string $unprefixed Unprefixed Sugar Calendar table (e.g. 'sc_orders').
 	 */
-	public function test_core_reproduces_edd_table( string $class, string $unprefixed ): void {
+	public function test_core_reproduces_sc_table( string $class, string $unprefixed ): void {
 		global $wpdb;
 
 		$live      = $wpdb->prefix . $unprefixed;
@@ -119,7 +116,7 @@ class CapabilityTest extends TestCase {
 			$this->assertSame(
 				$norm( $src_live ),
 				$norm( $src_scratch ),
-				"berlindb/core cannot reproduce {$live} exactly (e.g. decimal scale, core#244)."
+				"berlindb/core cannot reproduce {$live} exactly."
 			);
 		} finally {
 			$wpdb->query( "DROP TABLE IF EXISTS `{$scratch}`" );
@@ -139,7 +136,7 @@ class CapabilityTest extends TestCase {
 			return;
 		}
 
-		$file = tempnam( sys_get_temp_dir(), 'eddct_' ) . '.php';
+		$file = tempnam( sys_get_temp_dir(), 'scct_' ) . '.php';
 		file_put_contents( $file, $source );
 		require $file;
 	}

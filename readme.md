@@ -41,11 +41,10 @@ wiring). This proves *structural* parity, not *behavioral* parity.
 
 ## Current status
 
-**Green** - all of Sugar Calendar's tables (`sc_events`, `sc_eventmeta`) reproduce
-exactly on today's `berlindb/core`. SC has no decimal columns (so it never hit
-[core#244](https://github.com/berlindb/core/issues/244)), and its NOT NULL `text` /
-`longtext` columns (`title`, `content`) recreate cleanly now that
-[core#245](https://github.com/berlindb/core/issues/245) is fixed.
+**Green** - the current Sugar Calendar install has four tables (`sc_events`,
+`sc_eventmeta`, `sc_discounts`, and `sc_orders`), and the capability test confirms
+that `berlindb/core` reproduces each one. This includes `decimal(18,9)` columns
+in the discounts and orders tables and NOT NULL `text` / `longtext` event columns.
 
 ## Staying current
 

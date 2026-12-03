@@ -2,7 +2,7 @@
 /**
  * GENERATED FILE - do not edit by hand.
  *
- * Introspected from the live EDD table `wp_sc_discounts` (structure only).
+ * Introspected from the live Sugar Calendar table `wp_sc_discounts` (structure only).
  * Regenerate with `bin/generate-schemas.php`.
  *
  * @package SCCoreTables\Schemas

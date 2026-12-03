@@ -8,9 +8,9 @@
  * It introspects every `{$prefix}sc_*` table and writes one berlindb/core Schema class
  * per table into src/Schemas/, plus a manifest mapping class name -> unprefixed table.
  *
- * Scope: every `{$prefix}sc_*` table. In CI only Sugar Calendar is active, so that is
- * exactly SC's set (sc_events + sc_eventmeta). Set SCCT_ONLY to a comma-separated list
- * of unprefixed names to restrict it locally.
+ * Scope: every `{$prefix}sc_*` table. In CI only Sugar Calendar is active, so this
+ * covers the SC tables present in that install. Set SCCT_ONLY to a comma-separated
+ * list of unprefixed names to restrict it locally.
  *
  * @package SCCoreTables
  */
