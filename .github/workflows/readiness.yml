@@ -49,7 +49,11 @@ jobs:
       - name: Install WP-CLI
         run: |
           mkdir -p "$RUNNER_TEMP/bin"
-          curl --fail --silent --show-error --location https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar --output "$RUNNER_TEMP/bin/wp"
+          http_code=$(curl --fail --silent --show-error --location --retry 3 --retry-max-time 60 \
+            --output "$RUNNER_TEMP/bin/wp" --write-out '%{http_code}' \
+            https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar)
+          # curl 8.18.0 can exit successfully when Retry-After exceeds the retry window.
+          [[ "$http_code" == 200 ]] || exit 22
           php "$RUNNER_TEMP/bin/wp" --info
           chmod +x "$RUNNER_TEMP/bin/wp"
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
